@@ -5,6 +5,7 @@
   "type": "module",
   "private": true,
   "scripts": {
+    "studio": "tsx studio/build.ts",
     "forge": "tsx src/forge.ts",
     "viewer": "tsx src/viewer.ts"
   },

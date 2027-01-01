@@ -38,7 +38,7 @@ function bgColorPhrase(bg: string): string {
   return `smooth seamless solid ${bg} colored backdrop, very subtle gradient slightly darker at the bottom for natural depth, no texture`;
 }
 
-function buildScene(bg: string, style: Style = "hero"): Scene {
+export function buildScene(bg: string, style: Style = "hero"): Scene {
   const bgBase = bgColorPhrase(bg);
 
   if (style === "icon") {

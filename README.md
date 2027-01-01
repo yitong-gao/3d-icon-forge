@@ -1,6 +1,6 @@
 # 3D Icon Forge
 
-Batch 3D icon & letter generator — powered by **Gemini 2.5 Flash Image** (nano-banana). Built to chase the [vibetext](https://vibetext.app) mixed-media aesthetic: each subject × each material → composable images on a shared cream studio backdrop, ready to mix-and-match in Figma.
+Choose finishes for your own illustration with **Material Studio** or generate 3D icons and letters from text with the **Gemini CLI**. Both use the same collection of YAML recipes.
 
 <p align="center">
   <img src="examples/knit-wool.png" width="140" alt="knit wool"/>
@@ -9,14 +9,20 @@ Batch 3D icon & letter generator — powered by **Gemini 2.5 Flash Image** (nano
   <img src="examples/glitter-resin.png" width="140" alt="glitter resin"/>
 </p>
 
-## What it does
+## Material Studio · Weave preview
+
+With Node 22+ installed, run `npm ci` and `npm run studio`, then open [output/studio/index.html](output/studio/index.html) locally. No model key is required to browse or copy recipes.
+
+Choose finishes, copy a batch, and paste it into your [Weave workflow](docs/weave.md). Upload the original illustration in Weave. The page uses existing example images as swatches. Weave handles rendering and editing, and runs use Weave credits.
+
+## Gemini CLI
 
 - Generates batches of 3D-rendered icons or letters via Gemini's nano-banana image model
 - **36 curated materials** including a Middle East-coded Pattern & Heritage family (Iznik-style arabesque glass, royal-blue+marble palace, lapis ultramarine, spice market) plus chrome variants, pearl/iridescent, glass/resin, fabric, natural — 28 tagged `featured` for the core vibetext + cultural set
 - All materials share a single cream/white studio backdrop, so outputs **drop straight into Figma and compose cleanly**
 - Built-in cost gate + spend ledger — you don't accidentally burn $50 on a typo
 
-## Requirements
+### CLI requirements
 
 - Node 22+ (tested on Node 25)
 - **Gemini API key with paid-tier billing enabled** — nano-banana has $0 free quota
@@ -24,23 +30,23 @@ Batch 3D icon & letter generator — powered by **Gemini 2.5 Flash Image** (nano
   - Enable billing: <https://console.cloud.google.com/billing>
 - Cost is **~$0.04 per image** at Gemini's pricing
 
-## Quick start
+### CLI quick start
 
 ```bash
-git clone https://github.com/<you>/3d-icon-forge
+git clone https://github.com/yitong-gao/3d-icon-forge
 cd 3d-icon-forge
 npm install
 cp .env.example .env
 # open .env and paste your GEMINI_API_KEY
 
-# canary — 2 letters × 16 featured materials, ~$1.30
-npm run forge -- --text "xi"
+# 2 letters × 3 materials, about $0.23 at the CLI estimate
+npm run forge -- --text "xi" --materials liquid-chrome,knit-wool,holographic
 
-# your full name × all featured (~$5, needs --confirm because it exceeds the $2 gate)
-npm run forge -- --text "xiangyi26" --max-cost 6 --confirm
+# 6 letters × 28 featured materials, about $6.55
+npm run forge -- --text "yitong" --max-cost 7
 
-# app icons × featured (~$5)
-npm run forge -- --subjects app-icons --max-cost 6 --confirm
+# 8 icons × 28 featured materials, about $8.74
+npm run forge -- --subjects app-icons --max-cost 9
 ```
 
 When the run finishes, an HTML contact-sheet is auto-generated and its path is printed — `open` it to browse the result grid.
@@ -206,7 +212,7 @@ Each subject is one item that gets rendered in every chosen material.
 
 ### Materials = how to render
 
-Use `--materials featured` (default) for the 16-material vibetext set, `--materials all` for everything, or `--materials liquid-chrome,clay,knit-wool` to cherry-pick.
+Use `--materials featured` (default) for the 28 featured materials, `--materials all` for everything, or `--materials liquid-chrome,clay,knit-wool` to cherry-pick.
 
 Add a new material by dropping a YAML in `materials/`:
 
@@ -234,7 +240,7 @@ Each run creates `output/<timestamp>-<label>/`:
 **Code-layer gate** — `--max-cost` defaults to **$2**. Bigger runs are blocked unless `--confirm`:
 
 ```bash
-npm run forge -- --text "xiangyi26" --max-cost 6 --confirm
+npm run forge -- --text "yitong" --max-cost 7
 ```
 
 **Spend ledger** at `~/.forge-spend.json` tracks lifetime spend across every run, including a per-run history.
