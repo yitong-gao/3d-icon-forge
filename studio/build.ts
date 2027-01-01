@@ -18,12 +18,13 @@ const catalog = [];
 try {
   for (const m of materials) {
     const path = "examples/" + m.name + ".png";
-    let image = "../../" + path;
+    let image = "";
     if (portable) {
       const dest = join(temp, m.name + ".jpg");
       execFileSync("sips", ["-Z","512","-s","format","jpeg","-s","formatOptions","89",path,"--out",dest]);
       image = "data:image/jpeg;base64," + (await readFile(dest)).toString("base64");
     }
+    else image = "data:image/png;base64," + (await readFile(path)).toString("base64");
     const variants: Record<string,string> = {};
     for (const style of ["icon","hero"] as const) {
       for (const bg of ["cream","dark","light"]) variants[style + "-" + bg] = recipe(m,style,bg);
@@ -36,7 +37,7 @@ try {
 
 const data = JSON.stringify({catalog,master,separator,starter,workflow}).replaceAll("<","\\u003c");
 const template = await readFile("studio/index.html","utf8");
-const script = await readFile("studio/studio.js","utf8");
+const script = (await readFile("studio/preview.js","utf8")) + "\n" + (await readFile("studio/studio.js","utf8"));
 const css = await readFile("studio/studio.css","utf8");
 const html = template.replace("/*styles*/",()=>css).replace("/*script*/",()=>script).replace("/*catalog*/",()=>data);
 const out = "output/studio";

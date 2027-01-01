@@ -22,7 +22,7 @@ function img(m) {
 }
 const mobile = button("",()=>document.querySelector("aside").scrollIntoView({block:"start"}),"primary");
 mobile.id = "mobile";
-document.body.append(mobile);
+$("studio").append(mobile);
 $("total").textContent = catalog.length;
 $("open").href = workflow || "https://weave.figma.com/";
 if (!workflow) $("open").textContent = "Open Weave home ↗";
@@ -47,7 +47,7 @@ function gallery(){
     tile.dataset.id=m.id;
     tile.setAttribute("aria-label",m.name+" · "+m.kind);
     tile.append(img(m),el("span",m.name),el("span",m.kind,"tag"),el("span","+","mark"));
-    const zoom=button("↗",()=>show(m.name,img(m),el("p","Reference image from the original Forge collection. Lighting and backdrop choices apply to the exported recipe only."),el("p",m.variants[light+"-"+bg],"note")),"zoom");
+    const zoom=button("↗",()=>show(m.name,preview(m,light,bg),el("p","Simulated preview · "+light+" / "+bg+". Final rendering may vary."),el("p",m.variants[light+"-"+bg],"note")),"zoom");
     zoom.setAttribute("aria-label","Inspect "+m.name);
     item.append(tile,zoom);
     return item;
@@ -71,18 +71,24 @@ function refresh(){
   const items=Array.from(chosen,get);
   $("count").textContent="("+n+")";
   mobile.textContent="Your batch ("+n+") ↓";
+  const scroll=$("selected").scrollTop;
   $("selected").replaceChildren(...items.map(m=>{
-    const b=button("",()=>toggle(m));
-    b.title="Remove "+m.name;
-    b.setAttribute("aria-label",b.title);
-    b.append(img(m));
-    return b;
+    const cell=el("div",null,"sample");
+    const zoom=button("",()=>show(m.name,preview(m,light,bg),el("p",m.kind==="ASCII"?"Fixed ASCII scene":"Simulated preview · "+light+" / "+bg)));
+    zoom.setAttribute("aria-label","Enlarge "+m.name);
+    zoom.title=m.name;
+    zoom.append(preview(m,light,bg));
+    const remove=button("×",()=>toggle(m),"remove");
+    remove.setAttribute("aria-label","Remove "+m.name);
+    cell.append(zoom,remove);
+    return cell;
   }));
+  $("selected").scrollTop=scroll;
   if(!n) $("selected").append(button("Restore starter set",()=>{starter.forEach(id=>chosen.add(id));refresh()},"under"));
   $("copy").textContent=n ? "Copy "+n+" recipe"+(n===1?"":"s") : "Choose a material";
   $("copy").disabled=$("inspect").disabled=$("clear").disabled=!n;
   $("lighting").textContent=light==="icon"?"Soft, even light. No cast shadow.":"Studio light with a contact shadow.";
-  $("backdrop").textContent=({cream:"Warm cream",dark:"Charcoal",light:"Bright white"})[bg]+" · Reference images stay the same.";
+  $("backdrop").textContent=({cream:"Warm cream",dark:"Charcoal",light:"Bright white"})[bg]+" · "+(light==="hero"?"Directional light":"Diffuse light");
   const notices = {Badge:"Badge presets place your artwork on a new disc.",Sculpt:"Sculpt presets may change the outline.",ASCII:"ASCII uses its own black background and lighting."};
   $("advice").textContent=Object.keys(notices).filter(k=>items.some(m=>m.kind===k)).map(k=>notices[k]).join(" ");
   $("status").textContent="";
