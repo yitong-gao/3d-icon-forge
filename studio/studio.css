@@ -6,7 +6,7 @@ button,a{cursor:pointer;background:none;border:0;padding:0;text-decoration:none}
 button:hover,a:hover,.under{color:var(--accent)}button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid #a3401b;outline-offset:3px}
 header,main{max-width:1880px;margin:auto;padding:0 4vw}
-header,.brand,.row,.tools,nav,#colors,.switch{display:flex;align-items:center}
+header,.brand,.row,.tools,nav{display:flex;align-items:center}
 header{height:76px;border-bottom:1px solid var(--line);gap:24px}
 .brand{font-weight:650;letter-spacing:-.65px;font-size:20px;gap:10px}.brand svg{color:var(--accent)}
 .version,sup,.tag,small{font:12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.04em;color:var(--muted)}
@@ -30,7 +30,7 @@ article{min-width:0;position:relative}
 aside,dialog{background:white;border:1px solid var(--line);border-radius:18px;padding:23px}
 aside{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
 h2{font-size:23px;font-weight:550;letter-spacing:-.045em}small{color:var(--accent);vertical-align:middle}
-#clear,.note,#status,#advice,.under{font-size:13px}#clear,.note{color:var(--muted)}
+#clear,.note,#status,#advice,.under{font-size:14px}#clear,.note{color:var(--muted)}
 #selected{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:240px;overflow:auto;margin:17px 0 9px;padding:3px 0 12px;border-bottom:1px solid var(--line)}
 #selected>.under{grid-column:1/-1}
 .sample{position:relative;min-width:0}
@@ -39,16 +39,10 @@ h2{font-size:23px;font-weight:550;letter-spacing:-.045em}small{color:var(--accen
 .remove{background:#27241f;color:white;border-radius:50%;width:21px;height:21px;font-size:16px;line-height:19px;position:absolute;right:2px;top:2px}
 .remove:hover{background:#853811;color:white}
 #content canvas{display:block;width:100%;border-radius:12px;margin-top:12px}
-#colors button{min-width:25px;min-height:25px}
+
 #studio .under{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:740px){aside{scroll-margin-top:15px}#studio:has(aside:focus-within) #mobile{display:none}}
-b{font-weight:550}.controls{margin:20px 0 9px}
-.switch{background:#f4f4f1;padding:3px;border-radius:9px}
-.switch button{padding:5px 13px;border-radius:6px;font-size:13px}
-.switch [aria-pressed=true]{background:white;box-shadow:0 1px 4px #0002}
-#colors{gap:12px;padding:4px}#colors button{width:23px;height:23px;border-radius:50%;background:#f5ecdc;border:1px solid #0002}
-#colors [data-value=light]{background:white}#colors [data-value=dark]{background:#292725}
-#colors [aria-pressed=true]{outline:2px solid var(--accent);outline-offset:3px}
+b{font-weight:600}.scene{padding:15px;background:#f7f5ef;border-radius:12px;margin-top:17px}.scene p{margin-top:5px}
 #advice:not(:empty){background:#fff5df;padding:12px;margin-top:16px;border-radius:9px;color:#664412}
 .actions{display:grid;gap:8px;margin:22px 0 10px}
 .actions>*{display:block;border-radius:10px;padding:13px;text-align:center;font-weight:550;border:1px solid var(--line)}

@@ -1,8 +1,8 @@
 const $ = id => document.getElementById(id);
-const {catalog, master, separator, starter, workflow} = JSON.parse($("data").textContent);
+const {catalog, lighting, backdrops, master, separator, starter, workflow} = JSON.parse($("data").textContent);
 const chosen = new Set(starter);
 const get = id => catalog.find(m => m.id === id);
-let filter = "All", light = "icon", bg = "cream";
+let filter = "All";
 function el(tag, text, cls) {
   const e = document.createElement(tag);
   if (text) e.textContent = text;
@@ -47,7 +47,7 @@ function gallery(){
     tile.dataset.id=m.id;
     tile.setAttribute("aria-label",m.name+" · "+m.kind);
     tile.append(img(m),el("span",m.name),el("span",m.kind,"tag"),el("span","+","mark"));
-    const zoom=button("↗",()=>show(m.name,preview(m,light,bg),el("p","Simulated preview · "+light+" / "+bg+". Final rendering may vary."),el("p",m.variants[light+"-"+bg],"note")),"zoom");
+    const zoom=button("↗",()=>show(m.name,img(m),el("p",m.finish,"note")),"zoom");
     zoom.setAttribute("aria-label","Inspect "+m.name);
     item.append(tile,zoom);
     return item;
@@ -74,10 +74,10 @@ function refresh(){
   const scroll=$("selected").scrollTop;
   $("selected").replaceChildren(...items.map(m=>{
     const cell=el("div",null,"sample");
-    const zoom=button("",()=>show(m.name,preview(m,light,bg),el("p",m.kind==="ASCII"?"Fixed ASCII scene":"Simulated preview · "+light+" / "+bg)));
+    const zoom=button("",()=>show(m.name,img(m),el("p","Original material reference")));
     zoom.setAttribute("aria-label","Enlarge "+m.name);
     zoom.title=m.name;
-    zoom.append(preview(m,light,bg));
+    zoom.append(img(m));
     const remove=button("×",()=>toggle(m),"remove");
     remove.setAttribute("aria-label","Remove "+m.name);
     cell.append(zoom,remove);
@@ -87,21 +87,10 @@ function refresh(){
   if(!n) $("selected").append(button("Restore starter set",()=>{starter.forEach(id=>chosen.add(id));refresh()},"under"));
   $("copy").textContent=n ? "Copy "+n+" recipe"+(n===1?"":"s") : "Choose a material";
   $("copy").disabled=$("inspect").disabled=$("clear").disabled=!n;
-  $("lighting").textContent=light==="icon"?"Soft, even light. No cast shadow.":"Studio light with a contact shadow.";
-  $("backdrop").textContent=({cream:"Warm cream",dark:"Charcoal",light:"Bright white"})[bg]+" · "+(light==="hero"?"Directional light":"Diffuse light");
   const notices = {Badge:"Badge presets place your artwork on a new disc.",Sculpt:"Sculpt presets may change the outline.",ASCII:"ASCII uses its own black background and lighting."};
   $("advice").textContent=Object.keys(notices).filter(k=>items.some(m=>m.kind===k)).map(k=>notices[k]).join(" ");
   $("status").textContent="";
 }
-function select(group,update){
-  for(const b of $(group).children) b.onclick=()=>{
-    for(const other of $(group).children) other.setAttribute("aria-pressed",String(other===b));
-    update(b.dataset.value);
-    refresh();
-  };
-}
-select("light",v=>light=v);
-select("colors",v=>bg=v);
 $("search").oninput=gallery;
 $("reset").onclick=()=>{filter="All";$("search").value="";gallery()};
 $("clear").onclick=()=>{chosen.clear();refresh()};
@@ -121,7 +110,7 @@ function area(label,text){
   l.append(a);
   return l;
 }
-const values=()=>Array.from(chosen,id=>get(id).variants[light+"-"+bg]);
+const values=()=>Array.from(chosen,id=>get(id).finish);
 $("copy").onclick=async()=>{
   const text=values().join(separator);
   try {
@@ -134,11 +123,11 @@ $("copy").onclick=async()=>{
 };
 $("inspect").onclick=()=>{
   const parts=values();
-  show("Prompt preview",area("Batch for node 01",parts.join(separator)),el("p","Standalone prompts for individual edits"),...Array.from(chosen,(id,i)=>area(get(id).name,master.replace("{{variable1}}",()=>parts[i]))));
+  show("Prompt preview",area("Batch for node 01",parts.join(separator)),el("p","Standalone prompts · Icon / Cream"),...Array.from(chosen,(id,i)=>area(get(id).name,master.replace("{{variable1}}",()=>parts[i]).replace("{{variable2}}",lighting[0].value).replace("{{variable3}}",backdrops[0].value))));
 };
 $("help").onclick=()=>show("From Forge to Weave",
   el("p","1. Select one or more finishes. Samples show the original Forge gallery. Your illustration goes directly into Weave."),
-  el("p","2. Copy the recipes. "+(workflow?"Open the linked workflow.":"Open your Forge workflow in Weave.")+" Replace all text in node 01. Node 02 splits the list at "+separator+". Node 03 applies the same shape instructions to each item."),
+  el("p","2. Copy the recipes. "+(workflow?"Open the linked workflow.":"Open your Forge workflow in Weave.")+" Replace all text in node 01. Node 02 splits the list at "+separator+". Pick lighting in 02A and backdrop in 02B. Node 03 applies the same shape instructions to each item."),
   el("p","3. Replace the sample in node 04 with your image. Confirm the iterator count matches your selection and review credits before running. Inspect the results in the editor."),
   el("p","If the list does not split, use View prompts to copy a complete individual prompt into a separate image edit node with your original image."),
   el("p","Forge does not upload files, call a model or spend credits.","note"));

@@ -5,7 +5,7 @@
 Start with one image of a single object. A wallet with a clasp, a letter with a counter, or a bell with a clapper makes shape changes easy to spot. The first batch uses Liquid Chrome, Chunky Knit Wool and Holographic Iridescent. Try one first if you want to limit spend.
 
 1. Run `npm ci` and `npm run studio`. Open `output/studio/index.html`. On macOS, `npm run studio -- --portable` embeds smaller JPEG samples so you can move the HTML anywhere. The default build reads the PNGs from the checkout.
-2. Choose finishes, lighting and backdrop. Existing gallery images are reference swatches. The controls change the instructions sent to the model. Use **View prompts** to read them.
+2. Choose finishes. Set lighting in Weave 02A and backdrop in 02B. Existing gallery images are reference swatches. The swatches show the original materials. Render in Weave to see scene changes. Use **View prompts** to read them.
 3. Click **Copy recipes** and open your workflow. Paste over the full content of **01**. Leave the shared instructions in **03** in place. Replace the file in **04** with your original illustration.
 4. Check that **02** shows one item per selected finish. Check the credit quote before starting the batch. If the count differs, stop and check the delimiter. You can also copy a complete standalone prompt from **View prompts** into a separate edit model with the original image attached.
 5. Compare outputs with the original at the intended display size. For a failed variant, select just that finish in Studio and repeat with the original image. Keep the successful images before making further edits.
@@ -20,7 +20,9 @@ The build writes `starter.txt` and `master.txt` alongside the page. These are pl
 | --- | --- | --- |
 | 01 · Prompt | Paste starter.txt or a copied batch | 02 · Text or Array |
 | 02 · Text Iterator | Literal delimiter `|||`, one value per finish | 03 · variable1 |
-| 03 · Prompt | Paste master.txt with `{{variable1}}` intact | Edit model · Prompt |
+| 02A · List | lighting options from scene.json | 03 · variable2 |
+| 02B · List | backdrops from scene.json | 03 · variable3 |
+| 03 · Prompt | Paste master.txt with all three variables intact | Edit model · Prompt |
 | 04 · File | Upload an illustration or use examples/modes/clay-icon-cream.png | Edit model · Image |
 | ChatGPT Images 2.0 Edit | Start with medium quality, square source and prompt enhancement off | 05 · Output |
 | 05 · Output | Review the model image | Final result |

@@ -8,7 +8,7 @@
 <style>/*styles*/</style>
 </head>
 <body><div id="studio">
-<header><div class="brand"><svg width="27" height="27" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h26M16 3v26M7 7l18 18M7 25L25 7" stroke="currentColor" stroke-width="5"/></svg>3D Icon Forge</div><span class="version">STUDIO &nbsp; / &nbsp; 02</span><button id="help">How to use ↗</button></header>
+<header><div class="brand"><svg width="27" height="27" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h26M16 3v26M7 7l18 18M7 25L25 7" stroke="currentColor" stroke-width="5"/></svg>3D Icon Forge</div><span class="version">STUDIO &nbsp; / &nbsp; 03</span><button id="help">How to use ↗</button></header>
 <main>
 <section class="library">
 <h1>Material library<sup id="total"></sup></h1>
@@ -20,16 +20,13 @@
 <aside>
 <div class="row"><h2>Your batch <small id="count"></small></h2><button id="clear">Clear</button></div>
 <div id="selected"></div>
-<p class="note">Simulated preview · Click a sample to enlarge.</p>
-<div class="row controls"><b>Lighting</b><div class="switch" id="light"><button data-value="icon" aria-pressed="true">Icon</button><button data-value="hero" aria-pressed="false">Hero</button></div></div>
-<p class="note" id="lighting"></p>
-<div class="row controls"><b>Backdrop</b><div id="colors"><button title="Cream" aria-label="Cream" data-value="cream" aria-pressed="true"></button><button title="White" aria-label="White" data-value="light" aria-pressed="false"></button><button title="Charcoal" aria-label="Charcoal" data-value="dark" aria-pressed="false"></button></div></div>
-<p class="note" id="backdrop"></p>
+<p class="note">Material references · Click to enlarge.</p>
+<section class="scene"><b>Lighting &amp; backdrop</b><p class="note">Choose both in Weave before rendering. Each finish uses the same scene.</p></section>
 <div id="advice"></div>
 <div class="actions"><button class="primary" id="copy">Copy recipes</button>
 <a id="open" target="_blank" rel="noopener noreferrer">Open in Weave ↗</a></div>
 <p id="status" role="status"></p>
-<p class="note">Paste into <b>01</b>. Replace the sample in <b>04</b>. Check the run count and credits in Weave before generating.</p>
+<p class="note">Paste recipes into <b>01</b>. Choose light in <b>02A</b> and background in <b>02B</b>. Replace the sample in <b>04</b>. Check credits before running.</p>
 <button class="under" id="inspect">View prompts</button>
 </aside>
 </main>
