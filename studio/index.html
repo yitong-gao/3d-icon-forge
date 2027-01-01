@@ -8,29 +8,30 @@
 <style>/*styles*/</style>
 </head>
 <body><div id="studio">
-<header><div class="brand"><svg width="27" height="27" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h26M16 3v26M7 7l18 18M7 25L25 7" stroke="currentColor" stroke-width="5"/></svg>3D Icon Forge</div><span class="version">STUDIO &nbsp; / &nbsp; 03</span><button id="help">How to use ↗</button></header>
+<header><div class="brand"><svg width="27" height="27" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h26M16 3v26M7 7l18 18M7 25L25 7" stroke="currentColor" stroke-width="5"/></svg>3D Icon Forge</div><span class="version">STUDIO &nbsp; / &nbsp; 04</span><button id="help">How to use ↗</button></header>
 <main>
 <section class="library">
 <h1>Material library<sup id="total"></sup></h1>
 <p class="intro">Choose finishes to try on one illustration in Figma Weave.</p>
 <div class="tools"><nav aria-label="Filter materials" id="filters"></nav><input id="search" type="search" placeholder="Search materials" aria-label="Search materials"></div>
+<div class="results"><span id="results" role="status"></span><button id="reset">Reset filters</button></div>
 <div id="gallery"></div>
-<p id="empty" hidden>No materials found. <button id="reset">Reset filters</button></p>
+<p id="empty" hidden>No matches. Try a different material or reset the filters.</p>
 </section>
-<aside>
-<div class="row"><h2>Your batch <small id="count"></small></h2><button id="clear">Clear</button></div>
+<aside id="batch" aria-label="Your batch" tabindex="-1">
+<div class="row"><h2>Your batch <small id="count"></small></h2><div class="row"><button id="undo" hidden>Undo</button><button id="clear">Clear</button></div></div>
 <div id="selected"></div>
-<p class="note">Material references · Click to enlarge.</p>
-<section class="scene"><b>Lighting &amp; backdrop</b><p class="note">Choose both in Weave before rendering. Each finish uses the same scene.</p></section>
+<button class="under" id="compare">Compare selected</button>
+<section class="scene"><b>Lighting &amp; backdrop</b><p class="note">Set both in Weave. See how light changes a reflective and a matte finish.</p><button id="studies" class="under">See lighting examples</button></section>
 <div id="advice"></div>
 <div class="actions"><button class="primary" id="copy">Copy recipes</button>
-<a id="open" target="_blank" rel="noopener noreferrer">Open in Weave ↗</a></div>
+<a id="open" target="_blank" rel="noopener noreferrer">Open Weave workflow ↗</a></div>
 <p id="status" role="status"></p>
-<p class="note">Paste recipes into <b>01</b>. Choose light in <b>02A</b> and background in <b>02B</b>. Replace the sample in <b>04</b>. Check credits before running.</p>
-<button class="under" id="inspect">View prompts</button>
+<p class="note"><b>01</b> Paste the copied recipes.<br><b>02A / 02B</b> Set lighting and backdrop.<br><b>04</b> Upload your illustration.</p>
+<button class="under" id="inspect">View prompts</button><button id="return" class="under">Back to materials ↑</button>
 </aside>
 </main>
-<dialog id="dialog"><div class="row"><h2 id="title"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="content"></div></dialog>
+<dialog id="dialog" aria-labelledby="title"><div class="row"><h2 id="title"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="content"></div></dialog>
 <script id="data" type="application/json">/*catalog*/</script>
 <script>/*script*/</script>
 </div></body></html>

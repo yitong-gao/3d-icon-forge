@@ -15,23 +15,30 @@ function rank(name: string) { return order.includes(name) ? order.indexOf(name) 
 materials.sort((a,b) => rank(a.name)-rank(b.name));
 
 const catalog = [];
+async function picture(slug: string) {
+  const path = "examples/" + slug + ".png";
+  if (!portable) return "data:image/png;base64," + (await readFile(path)).toString("base64");
+  const dest = join(temp, slug.replaceAll("/", "-") + ".jpg");
+  execFileSync("sips", ["-Z","512","-s","format","jpeg","-s","formatOptions","89",path,"--out",dest]);
+  return "data:image/jpeg;base64," + (await readFile(dest)).toString("base64");
+}
+const studies: Record<string,string[]> = {};
 try {
-  for (const m of materials) {
-    const path = "examples/" + m.name + ".png";
-    let image = "";
-    if (portable) {
-      const dest = join(temp, m.name + ".jpg");
-      execFileSync("sips", ["-Z","512","-s","format","jpeg","-s","formatOptions","89",path,"--out",dest]);
-      image = "data:image/jpeg;base64," + (await readFile(dest)).toString("base64");
+  for (const finish of ["chrome","clay"]) {
+    studies[finish] = [];
+    for (const mode of ["icon-cream","hero-cream","hero-dark"]) {
+      studies[finish].push(await picture("modes/" + finish + "-" + mode));
     }
-    else image = "data:image/png;base64," + (await readFile(path)).toString("base64");
+  }
+  for (const m of materials) {
+    const image = await picture(m.name);
     catalog.push({id:m.name,name:m.display,tags:m.tags||[],kind:treatment(m),image,finish:recipe(m)});
   }
 } finally {
   if (temp) await rm(temp,{recursive:true,force:true});
 }
 
-const data = JSON.stringify({catalog,master,lighting,backdrops,separator,starter,workflow}).replaceAll("<","\\u003c");
+const data = JSON.stringify({catalog,studies,master,lighting,backdrops,separator,starter,workflow}).replaceAll("<","\\u003c");
 const template = await readFile("studio/index.html","utf8");
 const script = (await readFile("studio/studio.js","utf8"));
 const css = await readFile("studio/studio.css","utf8");
