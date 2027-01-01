@@ -14,6 +14,27 @@ function button(label, action, cls) {
   b.onclick = action;
   return b;
 }
+function icon(type) {
+  const paths = {
+    add: "M3 8H13 M8 3V13",
+    check: "M2.5 8L6.5 12L13.5 4",
+    remove: "M3 3L13 13 M3 13L13 3",
+    expand: "M3 13L13 3 M4 3H13V12"
+  };
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns,"svg");
+  svg.setAttribute("viewBox","0 0 16 16");
+  svg.setAttribute("aria-hidden","true");
+  const path = document.createElementNS(ns,"path");
+  path.setAttribute("d",paths[type]);
+  path.setAttribute("fill","none");
+  path.setAttribute("stroke","currentColor");
+  path.setAttribute("stroke-width",type==="add"?"2.4":"2");
+  path.setAttribute("stroke-linecap","round");
+  path.setAttribute("stroke-linejoin","round");
+  svg.append(path);
+  return svg;
+}
 function img(m) {
   const i = el("img");
   i.src = m.image;
@@ -46,8 +67,9 @@ function gallery(){
     const tile=button("",()=>toggle(m),"tile");
     tile.dataset.id=m.id;
     tile.setAttribute("aria-label",m.name+" · "+m.kind);
-    tile.append(img(m),el("span",m.name),el("span",m.kind,"tag"),el("span","+","mark"));
-    const zoom=button("↗",()=>show(m.name,img(m),el("p",m.finish,"note")),"zoom");
+    tile.append(img(m),el("span",m.name),el("span",m.kind,"tag"),el("span","","mark"));
+    const zoom=button("",()=>show(m.name,img(m),el("p",m.finish,"note")),"zoom");
+    zoom.append(icon("expand"));
     zoom.setAttribute("aria-label","Inspect "+m.name);
     item.append(tile,zoom);
     return item;
@@ -58,7 +80,7 @@ function mark(){
   for(const b of document.querySelectorAll(".tile")){
     const yes=chosen.has(b.dataset.id);
     b.setAttribute("aria-pressed",String(yes));
-    b.lastChild.textContent=yes?"✓":"+";
+    b.lastChild.replaceChildren(icon(yes?"check":"add"));
   }
 }
 function toggle(m){
@@ -78,7 +100,8 @@ function refresh(){
     zoom.setAttribute("aria-label","Enlarge "+m.name);
     zoom.title=m.name;
     zoom.append(img(m));
-    const remove=button("×",()=>toggle(m),"remove");
+    const remove=button("",()=>toggle(m),"remove");
+    remove.append(icon("remove"));
     remove.setAttribute("aria-label","Remove "+m.name);
     cell.append(zoom,remove);
     return cell;
